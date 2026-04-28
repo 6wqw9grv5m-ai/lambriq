@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAMBRIQ | DJ Rider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050506;
+      --panel: rgba(12, 14, 16, 0.9);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #f5f1ea;
+      --muted: #b6b0a8;
+      --accent: #ff6b1a;
+      --accent-soft: #7ce8ff;
+      --accent-cream: #fff0dd;
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+      --content: min(980px, calc(100% - 40px));
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)),
+        url("photos/639414.jpg") center center / cover fixed no-repeat,
+        var(--bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.68), transparent 92%);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 28px 0 46px;
+    }
+
+    .container {
+      width: var(--content);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand img {
+      width: 156px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.52);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 4px;
+    }
+
+    .brand-copy strong {
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      min-height: 50px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.46);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .card {
+      position: relative;
+      padding: 30px;
+      border-radius: 34px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+        var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--accent-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(255, 107, 26, 0.74);
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.2rem, 4.8vw, 4.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      max-width: 10ch;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 40rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .rider-list {
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .rider-list li {
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--accent-cream);
+      line-height: 1.68;
+    }
+
+    .rider-list strong {
+      color: #fff;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(124, 232, 255, 0.08);
+      color: var(--muted);
+      line-height: 1.68;
+      font-size: 0.94rem;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 760px) {
+      :root { --content: min(100% - 28px, 100%); }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .back-link {
+        width: 100%;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 11vw, 3.2rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="container topbar">
+      <a class="brand" href="index.html" aria-label="Назад на главную страницу LAMBRIQ">
+        <img src="brand/lambriq-logo.png" alt="LAMBRIQ">
+        <div class="brand-copy">
+          <strong>Sergei Lambrianidi</strong>
+          <span>DJ / LAMBRIQ Project</span>
+        </div>
+      </a>
+      <a class="back-link" href="index.html">Вернуться на главную</a>
+    </div>
+
+    <main class="container">
+      <section class="card" aria-label="Технический райдер диджея">
+        <div class="eyebrow">Technical Rider</div>
+        <h1>LAMBRIQ DJ Rider</h1>
+        <p class="lead">
+          Отдельная страница с базовыми техническими требованиями для клубов, свадеб, частных и брендовых мероприятий.
+          Этот вариант удобно отправлять организаторам как стартовый рабочий документ.
+        </p>
+
+        <ul class="rider-list">
+          <li><strong>Сетап:</strong> 2 x Pioneer CDJ-3000 или CDJ-2000NXS2, 1 x Pioneer DJM-A9 или DJM-900NXS2.</li>
+          <li><strong>Мониторинг:</strong> минимум 1 booth monitor, предпочтительно 2, с независимым контролем громкости.</li>
+          <li><strong>DJ booth:</strong> устойчивая поверхность не менее 180 x 60 см, рабочая высота около 90-105 см.</li>
+          <li><strong>Питание:</strong> минимум 2-4 заземленных розетки у пульта, свободный доступ к кабелям и питанию.</li>
+          <li><strong>Звук:</strong> исправная PA-система с сабами под площадку и доступный sound engineer на площадке.</li>
+          <li><strong>Саундчек:</strong> доступ к пульту за 45-60 минут до сета для проверки уровней и подключения.</li>
+          <li><strong>Базовый hospitality:</strong> вода без газа, место для личных вещей и контакт ответственного лица в день события.</li>
+        </ul>
+
+        <div class="note">
+          Для камерных событий этот райдер работает как стандартный стартовый документ. Под конкретную площадку его можно быстро расширить под нужный сетап.
+        </div>
+      </section>
+
+      <div class="footer">LAMBRIQ / Sergei Lambrianidi / +7 996 130 10 00</div>
+    </main>
+  </div>
+</body>
+</html>
